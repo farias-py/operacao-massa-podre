@@ -1354,26 +1354,18 @@ body.tinfoil-cursor {
   display: flex;
   gap: 4rem;
   white-space: nowrap;
-  animation: tickerScroll 15s linear infinite;
   font-family: var(--font-mono);
   font-size: 0.85rem;
   color: var(--gold-dim);
   letter-spacing: 1px;
+  will-change: transform;
 }
 
 .ticker span {
   flex-shrink: 0;
 }
 
-@keyframes tickerScroll {
-  0% {
-    transform: translateX(0);
-  }
 
-  100% {
-    transform: translateX(-50%);
-  }
-}
 
 /* --- X-Files Section --- */
 .xfiles-section {

@@ -395,9 +395,9 @@ document.addEventListener('DOMContentLoaded', () => {
   typeWriter();
   createFloatingSymbols();
   setupScrollReveal();
-  setupTicker();
   setupParallax();
   setupCountdown();
+  setupTicker();
 
   // Easter Eggs
   setupKonamiCode();
@@ -409,3 +409,43 @@ document.addEventListener('DOMContentLoaded', () => {
   setupScrollBottomEasterEgg();
   setupSecretWordEasterEgg();
 });
+
+// --- Seamless Ticker ---
+function setupTicker() {
+  const ticker = document.getElementById('ticker');
+  if (!ticker) return;
+
+  // Duplicate content for seamless loop
+  const originalHTML = ticker.innerHTML;
+  ticker.innerHTML = originalHTML + originalHTML;
+
+  let offset = 0;
+  const speed = 1.5; // pixels per frame
+
+  function getHalfWidth() {
+    // Half width = width of original content (first set of spans)
+    const spans = ticker.querySelectorAll('span');
+    const halfCount = spans.length / 2;
+    let w = 0;
+    for (let i = 0; i < halfCount; i++) {
+      w += spans[i].offsetWidth;
+    }
+    // Add gaps (4rem ~ 64px per gap between spans)
+    w += halfCount * 64;
+    return w;
+  }
+
+  let halfWidth = getHalfWidth();
+  window.addEventListener('resize', () => { halfWidth = getHalfWidth(); });
+
+  function animate() {
+    offset += speed;
+    if (offset >= halfWidth) {
+      offset = 0;
+    }
+    ticker.style.transform = `translateX(-${offset}px)`;
+    requestAnimationFrame(animate);
+  }
+
+  requestAnimationFrame(animate);
+}
